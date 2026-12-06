@@ -1,0 +1,17 @@
+{
+  "name": "jira-mongoose-proxy",
+  "version": "1.0.0",
+  "description": "JIRA proxy with Mongoose for MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "axios": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

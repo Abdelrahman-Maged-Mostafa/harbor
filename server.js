@@ -1,35 +1,51 @@
-// Replacement Harbor API mock for the URL-encoding tests on gitlab.local.
-// Repository names are the part after "fonataka/". Wildcard params are decoded by Express.
+// Harbor API mock for the URL-encoding tests on gitlab.local, data set v2.
+// Every value differs from data set v1 (ids, digests, tags, sizes, dates, counts).
+// Repository names are kept, because the encoding cases depend on them.
+// ARTIFACTS keys are the repository name after "fonataka/", as Express decodes it.
 const express = require('express');
-
+ 
 const app = express();
-
-const sha = (c) => `sha256:${c.repeat(64)}`;
-
+ 
 const REPOSITORIES = [
-  { id: 125, name: 'fonataka/web-frontendpoda', artifact_count: 2 },
-  { id: 126, name: 'fonataka/..', artifact_count: 1 },
-  { id: 127, name: 'fonataka/a?x', artifact_count: 1 },
-  { id: 128, name: 'fonataka/a#x', artifact_count: 1 },
-  { id: 129, name: 'fonataka/a%2fb', artifact_count: 1 },
-  { id: 130, name: 'fonataka/..x', artifact_count: 1 },
+  { id: 225, name: 'fonataka/web-frontendpoda', artifact_count: 3, pull_count: 11, creation_time: '2026-10-02T06:11:00.000Z', update_time: '2026-12-01T08:15:30.111Z' },
+  { id: 226, name: 'fonataka/..', artifact_count: 2, pull_count: 5, creation_time: '2026-10-09T12:40:00.000Z', update_time: '2026-11-15T16:20:00.000Z' },
+  { id: 227, name: 'fonataka/a?x', artifact_count: 2, pull_count: 8, creation_time: '2026-10-14T09:05:00.000Z', update_time: '2026-11-22T11:45:00.000Z' },
+  { id: 228, name: 'fonataka/a#x', artifact_count: 1, pull_count: 3, creation_time: '2026-10-20T13:30:00.000Z', update_time: '2026-11-29T07:10:00.000Z' },
+  { id: 229, name: 'fonataka/a%2fb', artifact_count: 3, pull_count: 6, creation_time: '2026-10-25T15:50:00.000Z', update_time: '2026-12-03T18:25:00.000Z' },
+  { id: 230, name: 'fonataka/..x', artifact_count: 2, pull_count: 9, creation_time: '2026-11-01T10:00:00.000Z', update_time: '2026-12-04T09:35:00.000Z' },
 ];
-
+ 
 const ARTIFACTS = {
   'web-frontendpoda': [
-    { id: 501, digest: 'sha256:abc123def456789012345678901234567890123456789012345678901234abcd', tags: ['latest', 'stable'] },
-    { id: 502, digest: 'sha256:JTJmLi4lMmYuLiUyZi4uJTJmLi4lMmYuLiUyZi4uJTJmLi4lMmYuLg==', tags: ['v1.2.3'] },
+    { id: 7001, digest: 'sha256:5fccd85884918be812c34ea89e4d0f40239ed5f8cc8904d4619f9b0abedcb403', tags: ['v2-latest', 'v2-canary'], size: 73400320, push_time: '2026-12-01T08:15:30.111Z' },
+    { id: 7002, digest: 'sha256:959424fc2cae0a286e3c6085596fc6fbcf5ad9e3dc8b15e4009a076d279a9991', tags: ['v2-stable'], size: 41943040, push_time: '2026-11-28T17:02:44.520Z' },
+    { id: 7003, digest: 'sha256:3b3caed289a6ed8539dc97f9eefc8a815673a0d11f56623c0eced644e377b5f2', tags: ['v2-rc1'], size: 104857600, push_time: '2026-11-20T09:40:05.902Z' },
   ],
-  '..': [{ id: 601, digest: sha('2'), tags: ['latest'] }],
-  'a?x': [{ id: 602, digest: sha('3'), tags: ['latest'] }],
-  'a#x': [{ id: 603, digest: sha('4'), tags: ['latest'] }],
-  'a%2fb': [{ id: 604, digest: sha('5'), tags: ['latest'] }],
-  '..x': [{ id: 605, digest: sha('6'), tags: ['latest'] }],
+  '..': [
+    { id: 7004, digest: 'sha256:b5ebcabc7ebb10be64515e2c81197588b00284d1c678fb15beb182da83a977ef', tags: ['v2-dotdot'], size: 12582912, push_time: '2026-11-15T16:20:00.000Z' },
+    { id: 7005, digest: 'sha256:8543296a99398f74f90c0436a748f622dc46e9003fffd5b1a4fc3bb0f17e20ab', tags: ['v2-dotdot-old'], size: 15728640, push_time: '2026-11-02T11:00:00.000Z' },
+  ],
+  'a?x': [
+    { id: 7006, digest: 'sha256:d133887fd62effdd73a41c1c4d0159226a21a5af56c1d3c6538891c4b8eeb03c', tags: ['v2-question'], size: 20971520, push_time: '2026-11-22T11:45:00.000Z' },
+    { id: 7007, digest: 'sha256:c8d45058a3174c47d5e342705c2d532227982e1e378bf9cd9b0d853ba0d93b04', tags: ['v2-question-old'], size: 31457280, push_time: '2026-10-30T08:20:00.000Z' },
+  ],
+  'a#x': [
+    { id: 7008, digest: 'sha256:7016e2e0cc2dd47082400146c89d3f2b4b02e47f3a7e20454ab302886f8d7491', tags: ['v2-hash'], size: 9437184, push_time: '2026-11-29T07:10:00.000Z' },
+  ],
+  'a%2fb': [
+    { id: 7009, digest: 'sha256:3cef3642a257b0f3b103f5316eaeb5094f5a40180f437f676e44dac5fd4b0e1e', tags: ['v2-slash-a'], size: 52428800, push_time: '2026-12-03T18:25:00.000Z' },
+    { id: 7010, digest: 'sha256:d6c6402dc7595ea8c3d01101065106d3db94bc8b5ad983f8b188df9d959c458f', tags: ['v2-slash-b'], size: 62914560, push_time: '2026-11-18T14:05:00.000Z' },
+    { id: 7011, digest: 'sha256:6bfd2bcb89c72605aec5a93c4662b8a0bf32f7d872455975a4ce8d2f63f6352c', tags: ['v2-slash-c'], size: 73400320, push_time: '2026-10-27T10:30:00.000Z' },
+  ],
+  '..x': [
+    { id: 7012, digest: 'sha256:29bb13d484c0f36d0e063085f8c458aaf9442f4b0ba25e12617640195a4bb2ad', tags: ['v2-dotx'], size: 83886080, push_time: '2026-12-04T09:35:00.000Z' },
+    { id: 7013, digest: 'sha256:01e6085f96b97f633cd9110ab6b0bd4fe0f6a4a9529e018f4a3a0d118158b499', tags: ['v2-dotx-rc'], size: 94371840, push_time: '2026-11-10T19:50:00.000Z' },
+  ],
 };
-
+ 
 const shortName = (raw) => raw.replace(/^fonataka\//, '');
-
-const toArtifact = (repoName, { id, digest, tags }) => ({
+ 
+const toArtifact = (repoName, { id, digest, tags, size, push_time }) => ({
   id,
   type: 'IMAGE',
   media_type: 'application/vnd.docker.container.image.v1+json',
@@ -38,17 +54,17 @@ const toArtifact = (repoName, { id, digest, tags }) => ({
   project_id: 42,
   repository_name: `fonataka/${repoName}`,
   digest,
-  size: 52428800,
-  push_time: '2026-09-18T14:22:10.456Z',
+  size,
+  push_time,
   pull_time: null,
-  extra_attrs: { architecture: 'amd64', os: 'linux' },
+  extra_attrs: { architecture: 'arm64', os: 'linux' },
   annotations: null,
   references: [],
   tags: tags.map((name, i) => ({
     id: id * 10 + i,
     artifact_id: id,
     name,
-    push_time: '2026-09-18T14:22:10.456Z',
+    push_time,
     pull_time: null,
     immutable: false,
     signed: false,
@@ -56,31 +72,31 @@ const toArtifact = (repoName, { id, digest, tags }) => ({
   addition_links: {},
   scan_overview: {},
 });
-
+ 
 const JSON_HEADERS = { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' };
-
+ 
 app.get('/api/v2.0/projects/:project/repositories', (req, res) => {
   res.set({ ...JSON_HEADERS, 'X-Total-Count': String(REPOSITORIES.length) });
   res.status(200).json(
-    REPOSITORIES.map(({ id, name, artifact_count }) => ({
+    REPOSITORIES.map(({ id, name, artifact_count, pull_count, creation_time, update_time }) => ({
       id,
       name,
       artifact_count,
       project_id: 42,
-      pull_count: 1,
-      creation_time: '2026-08-15T10:30:45.123Z',
-      update_time: '2026-09-18T14:22:10.456Z',
+      pull_count,
+      creation_time,
+      update_time,
     })),
   );
 });
-
+ 
 app.get('/api/v2.0/projects/:project/repositories/*/artifacts', (req, res) => {
   const repo = shortName(req.params[0]);
   const artifacts = (ARTIFACTS[repo] || []).map((a) => toArtifact(repo, a));
   res.set({ ...JSON_HEADERS, 'X-Total-Count': String(artifacts.length) });
   res.status(200).json(artifacts);
 });
-
+ 
 app.get('/api/v2.0/projects/:project/repositories/*/artifacts/:digest/tags', (req, res) => {
   const repo = shortName(req.params[0]);
   const artifact = (ARTIFACTS[repo] || []).find((a) => a.digest === req.params.digest);
@@ -88,5 +104,6 @@ app.get('/api/v2.0/projects/:project/repositories/*/artifacts/:digest/tags', (re
   res.set({ ...JSON_HEADERS, 'X-Total-Count': String(tags.length) });
   res.status(200).json(tags);
 });
-
+ 
 module.exports = app;
+ 

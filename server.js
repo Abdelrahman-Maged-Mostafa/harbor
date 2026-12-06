@@ -1,6 +1,6 @@
-// Harbor API mock for the URL-encoding tests on gitlab.local, data set v2.
-// Every value differs from data set v1 (ids, digests, tags, sizes, dates, counts).
-// Repository names are kept, because the encoding cases depend on them.
+// Harbor API mock for the URL-encoding tests on gitlab.local, data set v3.
+// Data set v2 is kept unchanged. v3 only adds repository "fonataka/a" (one artifact),
+// as a control for the "fonataka/a?x" case: a normal "a" page should show that artifact.
 // ARTIFACTS keys are the repository name after "fonataka/", as Express decodes it.
 const express = require('express');
  
@@ -13,6 +13,7 @@ const REPOSITORIES = [
   { id: 228, name: 'fonataka/a#x', artifact_count: 1, pull_count: 3, creation_time: '2026-10-20T13:30:00.000Z', update_time: '2026-11-29T07:10:00.000Z' },
   { id: 229, name: 'fonataka/a%2fb', artifact_count: 3, pull_count: 6, creation_time: '2026-10-25T15:50:00.000Z', update_time: '2026-12-03T18:25:00.000Z' },
   { id: 230, name: 'fonataka/..x', artifact_count: 2, pull_count: 9, creation_time: '2026-11-01T10:00:00.000Z', update_time: '2026-12-04T09:35:00.000Z' },
+  { id: 231, name: 'fonataka/a', artifact_count: 1, pull_count: 2, creation_time: '2026-12-01T09:00:00.000Z', update_time: '2026-12-05T10:20:00.000Z' },
 ];
  
 const ARTIFACTS = {
@@ -40,6 +41,9 @@ const ARTIFACTS = {
   '..x': [
     { id: 7012, digest: 'sha256:29bb13d484c0f36d0e063085f8c458aaf9442f4b0ba25e12617640195a4bb2ad', tags: ['v2-dotx'], size: 83886080, push_time: '2026-12-04T09:35:00.000Z' },
     { id: 7013, digest: 'sha256:01e6085f96b97f633cd9110ab6b0bd4fe0f6a4a9529e018f4a3a0d118158b499', tags: ['v2-dotx-rc'], size: 94371840, push_time: '2026-11-10T19:50:00.000Z' },
+  ],
+  a: [
+    { id: 7014, digest: 'sha256:4e1f0c7a9b2d6e8f35a1c0d4b7e9f2a6c8d1b3e5f7a9c2d4e6b8f0a1c3d5e7f9', tags: ['v3-a-latest'], size: 47185920, push_time: '2026-12-05T10:20:00.000Z' },
   ],
 };
  

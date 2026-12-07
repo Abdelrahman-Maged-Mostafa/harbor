@@ -13,7 +13,7 @@ const REPOSITORIES = [
   { id: 228, name: 'fonataka/a#x', artifact_count: 1, pull_count: 3, creation_time: '2026-10-20T13:30:00.000Z', update_time: '2026-11-29T07:10:00.000Z' },
   { id: 229, name: 'fonataka/a%2fb', artifact_count: 3, pull_count: 6, creation_time: '2026-10-25T15:50:00.000Z', update_time: '2026-12-03T18:25:00.000Z' },
   { id: 230, name: 'fonataka/..x', artifact_count: 2, pull_count: 9, creation_time: '2026-11-01T10:00:00.000Z', update_time: '2026-12-04T09:35:00.000Z' },
-  { id: 231, name: 'fonataka/a', artifact_count: 1, pull_count: 2, creation_time: '2026-12-01T09:00:00.000Z', update_time: '2026-12-05T10:20:00.000Z' },
+  { id: 231, name: 'fonataka/..\\..\\..\\someTest\\poda', artifact_count: 1, pull_count: 2, creation_time: '2026-12-01T09:00:00.000Z', update_time: '2026-12-05T10:20:00.000Z' },
 ];
  
 const ARTIFACTS = {

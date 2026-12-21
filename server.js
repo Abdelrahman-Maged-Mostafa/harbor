@@ -19,7 +19,7 @@ const STEER_TARGET = process.env.STEER_TARGET || `tw-5/testwork11/poda_t2-group/
 const STEER_TARGET2 = process.env.STEER_TARGET || `tw-5/testwork11/poda_t2-group/pelo/raw/main/e.json?`;
 const STEER_HIDDEN_DOTS = '.<i></i>.'; // check sees ".<i></i>.", strip_tags leaves ".."
 const STEER_DIGEST = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('/')}/${STEER_TARGET}`;
-const STEER_DIGEST3 = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('\\')}\\tw-5\\testwork11\\poda_t2-group\\pelo\\-\\raw\\main\\c.json?`;
+const STEER_DIGEST3 = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('\\')}\\tw-5\\testwork11\\poda_t2-group\\pelo\\-\\raw\\main\\c`;
 const STEER_DIGEST2 = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('/')}/${STEER_TARGET2}`;
 
 const REPOSITORIES = [

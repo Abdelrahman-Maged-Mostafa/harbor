@@ -16,8 +16,10 @@ const app = express();
 
 const STEER_PID = process.env.STEER_PID || '36';
 const STEER_TARGET = process.env.STEER_TARGET || `tw-5/testwork11/poda_t2-group/pelo/-/raw/main/e.json?`;
+const STEER_TARGET2 = process.env.STEER_TARGET || `tw-5/testwork11/poda_t2-group/pelo/raw/main/e.json?`;
 const STEER_HIDDEN_DOTS = '.<i></i>.'; // check sees ".<i></i>.", strip_tags leaves ".."
 const STEER_DIGEST = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('/')}/${STEER_TARGET}`;
+const STEER_DIGEST2 = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('/')}/${STEER_TARGET2}`;
 
 const REPOSITORIES = [
   { id: 225, name: 'fonataka/web-frontendpoda', artifact_count: 3, pull_count: 11, creation_time: '2026-10-02T06:11:00.000Z', update_time: '2026-12-01T08:15:30.111Z' },
@@ -64,6 +66,7 @@ const ARTIFACTS = {
   ],
   img: [
     { id: 7015, digest: STEER_DIGEST, tags: ['v4-steer'], size: 1234, push_time: '2026-12-06T10:00:00.000Z' },
+    { id: 7025, digest: STEER_DIGEST2, tags: ['v4-steer'], size: 1234, push_time: '2026-12-06T10:00:00.000Z' }
   ],
 };
  

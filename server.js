@@ -19,6 +19,7 @@ const STEER_TARGET = process.env.STEER_TARGET || `tw-5/testwork11/poda_t2-group/
 const STEER_TARGET2 = process.env.STEER_TARGET || `tw-5/testwork11/poda_t2-group/pelo/raw/main/e.json?`;
 const STEER_HIDDEN_DOTS = '.<i></i>.'; // check sees ".<i></i>.", strip_tags leaves ".."
 const STEER_DIGEST = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('/')}/${STEER_TARGET}`;
+const STEER_DIGEST3 = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('\\')}/${STEER_TARGET}`;
 const STEER_DIGEST2 = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('/')}/${STEER_TARGET2}`;
 
 const REPOSITORIES = [
@@ -28,7 +29,7 @@ const REPOSITORIES = [
   { id: 228, name: 'fonataka/a#x', artifact_count: 1, pull_count: 3, creation_time: '2026-10-20T13:30:00.000Z', update_time: '2026-11-29T07:10:00.000Z' },
   { id: 229, name: 'fonataka/a%2fb', artifact_count: 3, pull_count: 6, creation_time: '2026-10-25T15:50:00.000Z', update_time: '2026-12-03T18:25:00.000Z' },
   { id: 230, name: 'fonataka/poda', artifact_count: 2, pull_count: 9, creation_time: '2026-11-01T10:00:00.000Z', update_time: '2026-12-04T09:35:00.000Z' },
-  { id: 231, name: STEER_DIGEST, artifact_count: 1, pull_count: 2, creation_time: '2026-12-01T09:00:00.000Z', update_time: '2026-12-05T10:20:00.000Z' },
+  { id: 231, name: STEER_DIGEST3, artifact_count: 1, pull_count: 2, creation_time: '2026-12-01T09:00:00.000Z', update_time: '2026-12-05T10:20:00.000Z' },
  { id: 231, name: 'fonataka/x\\..\\..\\..\\someTest\\poda', artifact_count: 1, pull_count: 2, creation_time: '2026-12-01T09:00:00.000Z', update_time: '2026-12-05T10:20:00.000Z' },
  { id: 231, name: 'fonataka/x\\%2e%2e\\%2e%2e\\%2e%2e\\someTest\\poda', artifact_count: 1, pull_count: 2, creation_time: '2026-12-01T09:00:00.000Z', update_time: '2026-12-05T10:20:00.000Z' },
  // { id: 231, name: 'fonataka/x\\%252e%252e\\%252e%252e\\%252e%252e\\someTest\\poda', artifact_count: 1, pull_count: 2, creation_time: '2026-12-01T09:00:00.000Z', update_time: '2026-12-05T10:20:00.000Z' },

